@@ -7,7 +7,7 @@ import dev.sonicexe.Loot;
 import dev.sonicexe.PlayerProfile;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.EntityType;
-import net.minecraft.entity.ai.goal.OpenDoorGoal;
+import net.minecraft.entity.ai.goal.BreakDoorGoal;
 import net.minecraft.entity.ai.goal.SwimGoal;
 import net.minecraft.entity.ai.pathing.MobNavigation;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
@@ -89,7 +89,7 @@ public class SonicExeEntity extends HostileEntity {
     @Override
     protected void initGoals() {
         this.goalSelector.add(0, new SwimGoal(this));
-        this.goalSelector.add(1, new OpenDoorGoal(this, true));
+        this.goalSelector.add(1, new BreakDoorGoal(this, difficulty -> true));
     }
 
     // ===================== ПУБЛИЧНЫЙ API (мини-игры, шум) =====================
